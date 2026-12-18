@@ -57,3 +57,29 @@ fun main() {
 
 ```text output
 ```
+
+Two apps whose outputs both change; the second block moves down by the lines the first gains:
+
+```yaml namespace=pair module=first
+product: jvm/app
+```
+
+```kotlin namespace=pair module=first
+fun main() = repeat(3) { println("first $it") }
+```
+
+```yaml namespace=pair module=second
+product: jvm/app
+```
+
+```kotlin namespace=pair module=second
+fun main() = println("second, new")
+```
+
+```text output module=first
+old
+```
+
+```text output module=second
+second, old
+```

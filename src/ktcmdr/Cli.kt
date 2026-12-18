@@ -173,7 +173,8 @@ private class View(val d: Loaded, val leaf: Leaf, private val shift: (Int) -> In
         Locator(d.display, d.projectPath(leaf), files, listOfNotNull(dir.toString(), runCatching { dir.toRealPath().toString() }.getOrNull()))
     }
 
-    fun at(line: Int) = "${d.display}:${shift(line)}"
+    /** `doc:line` of document [line] (shifted), [plus] lines further. */
+    fun at(line: Int, plus: Int = 0) = "${d.display}:${shift(line) + plus}"
 }
 
 /** Loads every document; document errors are collected and reported together. */
@@ -203,14 +204,12 @@ private fun Args.selected(loaded: List<Loaded>): Map<Loaded, List<Leaf>> {
 
 private fun list(args: Args, renderer: Renderer): Int {
     val loaded = loadAll(args.docs, args.cwd)
-    var first = true
-    for ((d, leaves) in args.selected(loaded)) {
-        if (leaves.isEmpty()) continue
-        if (!first) renderer.blank()
-        first = false
-        renderer.rule(d.display)
+    val selected = args.selected(loaded).filterValues { it.isNotEmpty() }
+    for ((i, entry) in selected.entries.withIndex()) {
+        val (d, leaves) = entry
+        renderer.document(d.display, first = i == 0, several = selected.size > 1)
         val rows = leaves.map { leaf ->
-            val outputs = d.recorded.filter { it.leaf == leaf }.map { "${d.display}:${it.block.line}" }
+            val outputs = d.recorded.filter { it.leaf == leaf }.map { "${d.display}:${it.block.line + 1}" }
             listOf(leaf.dirName, "${d.display}:${leaf.line}", outputs.joinToString(", "))
         }
         renderer.table(listOf(listOf("SAMPLE", "LOCATION", "OUTPUT")) + rows)
@@ -219,10 +218,13 @@ private fun list(args: Args, renderer: Renderer): Int {
 }
 
 private fun show(args: Args, renderer: Renderer): Int {
-    for ((d, leaves) in args.selected(loadAll(args.docs, args.cwd))) {
+    val selected = args.selected(loadAll(args.docs, args.cwd)).filterValues { it.isNotEmpty() }
+    for ((i, entry) in selected.entries.withIndex()) {
+        val (d, leaves) = entry
+        renderer.document(d.display, first = i == 0, several = selected.size > 1)
         for (leaf in leaves) {
             renderer.header(leaf.dirName, "${d.display}:${leaf.line}")
-            renderer.files(d.files.getValue(leaf), markGenerated = true, d.display)
+            renderer.files(d.files.getValue(leaf), d.display)
             renderer.footer(d.display)
         }
     }
@@ -301,12 +303,12 @@ private fun execute(command: String, args: Args, renderer: Renderer, show: (Stri
         }
         for ((i, entry) in work.withIndex()) {
             val (d, leaves) = entry
-            if (work.size > 1) renderer.rule(d.display)
+            renderer.document(d.display, first = i == 0, several = work.size > 1)
             val replacements = mutableMapOf<Part.Output, List<String>>()
             for ((j, leaf) in leaves.withIndex()) {
                 val view = View(d, leaf) { line -> if (command == "update") lineAfterRewrite(line, replacements) else line }
                 renderer.header(leaf.dirName, view.location)
-                if (args.verbose) renderer.files(view.files.filterKeys { it.endsWith(".kt") }, markGenerated = false, d.display)
+                if (args.verbose) renderer.files(view.files.filterKeys { it.endsWith(".kt") }, d.display)
                 progress.follow(d.display to leaf.dirName)
                 val (run, seconds) = try {
                     runs[i][j].get()
@@ -316,7 +318,7 @@ private fun execute(command: String, args: Args, renderer: Renderer, show: (Stri
                     progress.pause()
                 }
                 val report = if (command == "update") updateReport(view, run, args.verbose, replacements) else checkReport(view, run, args.verbose, command == "check")
-                renderer.result(report.copy(seconds = seconds), args.verbose)
+                renderer.result(report.copy(seconds = seconds))
                 when {
                     !report.ok -> failed++
                     command != "update" -> passed++
@@ -336,6 +338,7 @@ private fun execute(command: String, args: Args, renderer: Renderer, show: (Stri
         progress.pause()
     }
     val seconds = (System.nanoTime() - started) / 1e9
+    if (work.size > 1) renderer.blank() // the summary covers all documents, so it stands apart like they do
     renderer.summary(
         when {
             command == "update" -> "$updated updated, $upToDate up to date, $failed failed"
@@ -352,8 +355,8 @@ private const val UP_TO_DATE = "up to date"
 /** Reports a sample's build failure, or null if it built. */
 private fun buildFailure(v: View, run: SampleRun, verbose: Boolean): SampleReport? {
     if (run.buildExit == 0) return null
-    val log = if (verbose) mappedLog(run.buildLog, v.locator).dropLastWhile { it.isBlank() } else buildErrors(run.buildLog, v.locator)
-    return report(v, ok = false, status = "build failed", body = log.map { Line(it) }, title = "build failed")
+    val log = if (verbose) withoutSummary(mappedLog(run.buildLog, v.locator)).dropLastWhile { it.isBlank() } else buildErrors(run.buildLog, v.locator)
+    return report(v, ok = false, status = "build failed", body = log.map { Line(it) }, title = "build")
 }
 
 private fun report(v: View, ok: Boolean, status: String, body: List<Line>, title: String = "output") =
@@ -362,30 +365,45 @@ private fun report(v: View, ok: Boolean, status: String, body: List<Line>, title
 /** [references]: stack frames in the shown output get ` → doc:line` (not in `update`, which shows what it records). */
 private fun checkReport(v: View, run: SampleRun, verbose: Boolean, compare: Boolean, references: Boolean = true): SampleReport {
     buildFailure(v, run, verbose)?.let { return it }
-    val labelled = run.apps.size > 1
+    val parts = run.apps.size > 1
     val shown = { line: String, module: String -> if (references) frameReference(line, v.locator, module) else line }
     val problems = mutableListOf<String>()
+    var failedApps = 0
     val body = mutableListOf<Line>()
+    var title = "output"
     for (app in run.apps) {
-        val label = if (labelled) "[${app.module}] " else ""
         val actual = normalize(app.output)
-        val recorded = if (compare) v.d.recorded.firstOrNull { it.leaf == v.leaf && it.module == app.module } else null
-        if (app.exitCode != 0) problems += "${label}exit code ${app.exitCode}"
-        if (recorded != null && recorded.block.expected != actual) {
-            problems += "${label}output differs · ${v.at(recorded.block.line)}"
-            body += lineDiff(recorded.block.expected, actual).map { line ->
+        val block = v.d.recorded.firstOrNull { it.leaf == v.leaf && it.module == app.module }?.block
+        val recorded = block?.takeIf { compare }
+        // where this app's output is recorded: the block's first content line (after `update`'s rewrite of earlier blocks)
+        val place = block?.let { v.at(it.line, plus = 1) }
+        val differs = recorded != null && recorded.expected != actual
+        val own = listOfNotNull(
+            "exit code ${app.exitCode}".takeIf { app.exitCode != 0 },
+            "output differs".takeIf { differs },
+        )
+        if (own.isNotEmpty()) failedApps++
+        if (parts) {
+            body += Line(listOfNotNull(app.module, place).joinToString(" · "), Line.Kind.MARKER, Verdict(own.isEmpty(), own.joinToString(", ")))
+        } else {
+            if (place != null) title = "output · $place"
+            problems += own
+        }
+        if (differs) {
+            body += lineDiff(recorded.expected, actual).map { line ->
                 val kind = when (line[0]) {
                     '-' -> Line.Kind.REMOVED
                     '+' -> Line.Kind.ADDED
                     else -> Line.Kind.PLAIN
                 }
-                Line(if (kind == Line.Kind.REMOVED) label + line else shown(label + line, app.module), kind)
+                Line(if (kind == Line.Kind.REMOVED) line else shown(line, app.module), kind)
             }
         } else {
-            body += actual.map { Line(shown(label + it, app.module)) }
+            body += actual.map { Line(shown(it, app.module)) }
         }
     }
-    return report(v, problems.isEmpty(), problems.joinToString(", "), body)
+    if (parts && failedApps > 0) problems += "$failedApps of ${run.apps.size} apps failed"
+    return report(v, problems.isEmpty(), problems.joinToString(", "), body, title)
 }
 
 private fun updateReport(v: View, run: SampleRun, verbose: Boolean, replacements: MutableMap<Part.Output, List<String>>): SampleReport {
@@ -394,10 +412,12 @@ private fun updateReport(v: View, run: SampleRun, verbose: Boolean, replacements
     val outputs = run.apps.associate { it.module to normalize(it.output) }
     val recorded = v.d.recorded.filter { it.leaf == v.leaf }
     recorded.firstOrNull { closesFence(it.block, outputs.getValue(it.module)) }?.let {
-        return report(v, ok = false, status = "output contains its fence: use a longer fence · ${v.at(it.block.line)}", body = emptyList())
+        val app = if (run.apps.size > 1) "${it.module}: " else ""
+        return report(v, ok = false, status = "${app}output contains its fence: use a longer fence", body = failed.body, title = failed.bodyTitle)
     }
     val changed = recorded.filter { it.block.expected != outputs.getValue(it.module) }
     changed.forEach { replacements[it.block] = outputs.getValue(it.module) }
-    val status = if (changed.isEmpty()) UP_TO_DATE else "updated · " + changed.joinToString { v.at(it.block.line) }
-    return report(v, ok = true, status = status, body = if (verbose) failed.body else emptyList())
+    // rebuilt now that this sample's replacements are recorded: markers of its later output blocks shift with them
+    val shown = checkReport(v, run, verbose, compare = false, references = false)
+    return report(v, ok = true, status = if (changed.isEmpty()) UP_TO_DATE else "updated", body = shown.body, title = shown.bodyTitle)
 }

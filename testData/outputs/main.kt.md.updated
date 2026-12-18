@@ -72,3 +72,32 @@ first
 ```text output=apps module=second
 second
 ```
+
+Two apps, one fine and one failing twice over (exit code and output):
+
+```yaml namespace=mixed module=ok
+product: jvm/app
+```
+
+```kotlin namespace=mixed module=ok
+fun main() = println("fine")
+```
+
+```yaml namespace=mixed module=bad
+product: jvm/app
+```
+
+```kotlin namespace=mixed module=bad
+fun main() {
+    println("half")
+    kotlin.system.exitProcess(2)
+}
+```
+
+```text output module=ok
+fine
+```
+
+```text output module=bad
+whole
+```

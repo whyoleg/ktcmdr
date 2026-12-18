@@ -1,5 +1,5 @@
-╭─ circle.small · main.kt.md:17
-├─ module.yaml (generated)
+╭─ circle.small · main.kt.md:18
+├─ module.yaml
 │     product: jvm/app
 ├─ src/main.kt
 │ ┄ main.kt.md:6
@@ -11,8 +11,8 @@
 │ ┄ main.kt.md:18
 │ 18  fun main() = println("small: " + area(1.0))
 ╰─ main.kt.md
-╭─ circle.big · main.kt.md:30
-├─ module.yaml (generated)
+╭─ circle.big · main.kt.md:31
+├─ module.yaml
 │     product: jvm/app
 ├─ src/main.kt
 │ ┄ main.kt.md:6

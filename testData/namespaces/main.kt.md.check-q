@@ -1,7 +1,9 @@
-╭─ circle.small · main.kt.md:17
+╭─ circle.small · main.kt.md:18
+├─ output
 │ small: 3.141592653589793
 ╰─ ✓
-╭─ circle.big · main.kt.md:30
+╭─ circle.big · main.kt.md:31
+├─ output
 │ big: 314
 ╰─ ✓
 2 passed

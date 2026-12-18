@@ -1,5 +1,4 @@
-── main.kt.md ──
 SAMPLE  LOCATION       OUTPUT
-broken  main.kt.md:3
-throws  main.kt.md:7
-fine    main.kt.md:14
+broken  main.kt.md:4
+throws  main.kt.md:8
+fine    main.kt.md:15

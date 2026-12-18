@@ -2,10 +2,14 @@ package ktcmdr
 
 import java.util.Locale
 
-/** A line of a sample's body; diff lines are colored. */
-data class Line(val text: String, val kind: Kind = Kind.PLAIN) {
-    enum class Kind { PLAIN, REMOVED, ADDED }
+/** A line of a sample's body; diff lines are colored; a part's [MARKER] may end with the part's [verdict]. */
+data class Line(val text: String, val kind: Kind = Kind.PLAIN, val verdict: Verdict? = null) {
+    /** [MARKER]: `┄ doc:line` or `┄ name · doc:line`, where the following lines are in the document (or whose they are). */
+    enum class Kind { PLAIN, REMOVED, ADDED, MARKER }
 }
+
+/** Whether one part of a sample (an app's output) passed, and if not, why. */
+data class Verdict(val ok: Boolean, val reasons: String = "")
 
 /**
  * What happened to one sample: [status] is the text after the name (failure reasons, `updated …`), [body] its output,
@@ -34,6 +38,10 @@ class Renderer(private val out: Appendable, private val color: Boolean, private 
     fun section(title: String) = line(style("├─ ", DIM) + title)
 
     fun content(line: Line) {
+        if (line.kind == Line.Kind.MARKER) {
+            val verdict = line.verdict ?: return line(style("│ ┄ ${line.text}", DIM))
+            return line(style("│ ┄ ${line.text} · ", DIM) + mark(verdict.ok) + if (verdict.reasons.isEmpty()) "" else " ${verdict.reasons}")
+        }
         val trimmed = line.copy(text = line.text.trimEnd())
         line(style("│", DIM) + if (trimmed.text.isEmpty()) "" else " " + styled(trimmed))
     }
@@ -52,19 +60,18 @@ class Renderer(private val out: Appendable, private val color: Boolean, private 
     }
 
     /**
-     * Files as sections, each line with its document line in a margin; [markGenerated] marks files without any. With
-     * a [doc], a marker `┄ doc:line` precedes each run of lines that continues a different place in the document.
+     * Files as sections, each line with its document line in a margin. With a [doc], a file's places in the document
+     * (runs of lines whose document lines go up by one) are referenced: one place in the section heading
+     * (`├─ path · doc:line`), several by a marker `┄ doc:line` before each. Generated files get no reference.
      */
-    fun files(files: Map<String, GenFile>, markGenerated: Boolean, doc: String = "") {
+    fun files(files: Map<String, GenFile>, doc: String = "") {
         val width = marginWidth(files.values)
         files.forEach { (path, file) ->
-            section(if (markGenerated && file.origins.all { it == null }) "$path (generated)" else path)
-            var previous: Int? = null
-            file.lines.zip(file.origins).forEach { (text, origin) ->
-                if (origin != null) {
-                    if (doc.isNotEmpty() && origin.line != previous?.plus(1)) line(style("│ ┄ $doc:${origin.line}", DIM))
-                    previous = origin.line
-                }
+            val places = runStarts(file.origins)
+            val inHeading = doc.isNotEmpty() && places.size == 1
+            section(if (inHeading) "$path · $doc:${file.origins[places.single()]!!.line}" else path)
+            file.lines.zip(file.origins).forEachIndexed { i, (text, origin) ->
+                if (doc.isNotEmpty() && !inHeading && i in places) line(style("│ ┄ $doc:${origin!!.line}", DIM))
                 val margin = ("│ " + (origin?.line?.toString() ?: "").padStart(width)).trimEnd()
                 line(style(margin, DIM) + if (text.isBlank()) "" else " ".repeat(2 + ("│ ".length + width - margin.length)) + text.trimEnd())
             }
@@ -74,18 +81,28 @@ class Renderer(private val out: Appendable, private val color: Boolean, private 
     /** A whole sample: header, (verbose) its Kotlin files, then [result]. */
     fun sample(report: SampleReport, verbose: Boolean) {
         header(report.name, report.location)
-        if (verbose) files(report.files, markGenerated = false, doc = report.location.substringBeforeLast(':'))
-        result(report, verbose)
+        if (verbose) files(report.files, doc = report.location.substringBeforeLast(':'))
+        result(report)
     }
 
-    /** The part of a sample's frame known only after it ran: output (or errors, or diff) and status. */
-    fun result(report: SampleReport, verbose: Boolean) {
-        if (verbose && report.body.isNotEmpty()) section(report.bodyTitle)
+    /**
+     * The part of a sample's frame known only after it ran: its section (output, diff or build errors) and status. The
+     * section is the same in both views; only what the caller put in it differs.
+     */
+    fun result(report: SampleReport) {
+        if (report.body.isNotEmpty() || " · " in report.bodyTitle) section(report.bodyTitle)
         report.body.forEach(::content)
         status(report.ok, report.status, report.seconds)
     }
 
     fun rule(text: String) = line(style("── $text ──", BOLD))
+
+    /** Where a document's samples begin: a [rule] naming it when the output covers [several], a blank line between. */
+    fun document(display: String, first: Boolean, several: Boolean) {
+        if (!several) return
+        if (!first) blank()
+        rule(display)
+    }
 
     fun blank() = line("")
 
@@ -104,6 +121,7 @@ class Renderer(private val out: Appendable, private val color: Boolean, private 
         Line.Kind.PLAIN -> line.text
         Line.Kind.REMOVED -> style(line.text, RED)
         Line.Kind.ADDED -> style(line.text, GREEN)
+        Line.Kind.MARKER -> style(line.text, DIM)
     }
 
     private fun mark(ok: Boolean) = if (ok) style("✓", GREEN) else style("✗", RED)
@@ -121,6 +139,15 @@ class Renderer(private val out: Appendable, private val color: Boolean, private 
         private const val DIM = "2"
         private const val RED = "31"
         private const val GREEN = "32"
+
+        /** Indices of the lines that start a run of document lines going up by one; lines without one are skipped. */
+        fun runStarts(origins: List<Origin?>): Set<Int> {
+            var previous: Int? = null
+            return origins.indices.filterTo(mutableSetOf()) { i ->
+                val line = origins[i]?.line ?: return@filterTo false
+                (line != previous?.plus(1)).also { previous = line }
+            }
+        }
 
         fun marginWidth(files: Collection<GenFile>): Int =
             (files.flatMap { it.origins }.maxOfOrNull { it?.line ?: 0 } ?: 0).toString().length

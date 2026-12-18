@@ -1,40 +1,32 @@
-╭─ release17 · main.kt.md:17
-├─ src/main.kt
-│ ┄ main.kt.md:24
+╭─ release17 · main.kt.md:18
+├─ src/main.kt · main.kt.md:24
 │ 24  fun main() = println("built for 17")
 ├─ output
 │ built for 17
 ╰─ ✓
-╭─ bogus · main.kt.md:29
-├─ src/main.kt
-│ ┄ main.kt.md:35
+╭─ bogus · main.kt.md:30
+├─ src/main.kt · main.kt.md:35
 │ 35  fun main() = println("never runs")
-├─ build failed
+├─ build
 │     ╭─ ERROR: Unknown property `bogus`
 │     │ → main.kt.md:31:3
 │     │
 │  31 │   bogus: 1
 │     │   ⌃⌃⌃⌃⌃
 │     ╰─
-│
-│ ERROR: failed to read Kotlin project model, refer to the errors above
 ╰─ ✗ build failed
-╭─ conflict · main.kt.md:40
-├─ src/main.kt
-│ ┄ main.kt.md:45
+╭─ conflict · main.kt.md:41
+├─ src/main.kt · main.kt.md:45
 │ 45  fun main() = println("never runs")
-├─ build failed
+├─ build
 │ Conflicting values for property `type` in context []:
 │   - `jvm/app`, defined at:
 │     ╰─ main.kt.md:6:10
 │   - `jvm/lib`, defined at:
 │     ╰─ main.kt.md:41:10
-│
-│ ERROR: failed to read Kotlin project model, refer to the errors above
 ╰─ ✗ build failed
-╭─ empty · main.kt.md:50
-├─ src/main.kt
-│ ┄ main.kt.md:54
+╭─ empty · main.kt.md:51
+├─ src/main.kt · main.kt.md:54
 │ 54  fun main() = println("still an app")
 ├─ output
 │ still an app

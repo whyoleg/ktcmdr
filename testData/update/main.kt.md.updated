@@ -63,3 +63,31 @@ java.lang.Exception: caught
 	at MainKt.main(main.kt:2)
 	at MainKt.main(main.kt)
 ```
+
+Two apps whose outputs both change; the second block moves down by the lines the first gains:
+
+```yaml namespace=pair module=first
+product: jvm/app
+```
+
+```kotlin namespace=pair module=first
+fun main() = repeat(3) { println("first $it") }
+```
+
+```yaml namespace=pair module=second
+product: jvm/app
+```
+
+```kotlin namespace=pair module=second
+fun main() = println("second, new")
+```
+
+```text output module=first
+first 0
+first 1
+first 2
+```
+
+```text output module=second
+second, new
+```

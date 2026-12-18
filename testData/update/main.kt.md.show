@@ -1,48 +1,56 @@
-╭─ stale · main.kt.md:3
-├─ module.yaml (generated)
+╭─ stale · main.kt.md:4
+├─ module.yaml
 │    product: jvm/app
-├─ src/main.kt
-│ ┄ main.kt.md:4
+├─ src/main.kt · main.kt.md:4
 │ 4  fun main() = println("fresh")
 ╰─ main.kt.md
-╭─ listed · main.kt.md:13
-├─ module.yaml (generated)
+╭─ listed · main.kt.md:14
+├─ module.yaml
 │     product: jvm/app
-├─ src/main.kt
-│ ┄ main.kt.md:14
+├─ src/main.kt · main.kt.md:14
 │ 14  fun main() {
 │ 15      println("one")
 │ 16      println()
 │ 17      println("two")
 │ 18  }
 ╰─ main.kt.md
-╭─ plain · main.kt.md:26
-├─ module.yaml (generated)
+╭─ plain · main.kt.md:27
+├─ module.yaml
 │     product: jvm/app
-├─ src/main.kt
-│ ┄ main.kt.md:27
+├─ src/main.kt · main.kt.md:27
 │ 27  fun main() = println("not run")
 ╰─ main.kt.md
-╭─ same · main.kt.md:32
-├─ module.yaml (generated)
+╭─ same · main.kt.md:33
+├─ module.yaml
 │     product: jvm/app
-├─ src/main.kt
-│ ┄ main.kt.md:33
+├─ src/main.kt · main.kt.md:33
 │ 33  fun main() = println("same")
 ╰─ main.kt.md
-╭─ broken · main.kt.md:42
-├─ module.yaml (generated)
+╭─ broken · main.kt.md:43
+├─ module.yaml
 │     product: jvm/app
-├─ src/main.kt
-│ ┄ main.kt.md:43
+├─ src/main.kt · main.kt.md:43
 │ 43  fun main() = println(undefined)
 ╰─ main.kt.md
-╭─ trace · main.kt.md:52
-├─ module.yaml (generated)
+╭─ trace · main.kt.md:53
+├─ module.yaml
 │     product: jvm/app
-├─ src/main.kt
-│ ┄ main.kt.md:53
+├─ src/main.kt · main.kt.md:53
 │ 53  fun main() {
 │ 54      Exception("caught").printStackTrace(System.out)
 │ 55  }
+╰─ main.kt.md
+╭─ pair · main.kt.md:64
+├─ project.yaml
+│     modules:
+│       - first
+│       - second
+├─ first/module.yaml · main.kt.md:64
+│ 64  product: jvm/app
+├─ second/module.yaml · main.kt.md:72
+│ 72  product: jvm/app
+├─ first/src/main.kt · main.kt.md:68
+│ 68  fun main() = repeat(3) { println("first $it") }
+├─ second/src/main.kt · main.kt.md:76
+│ 76  fun main() = println("second, new")
 ╰─ main.kt.md

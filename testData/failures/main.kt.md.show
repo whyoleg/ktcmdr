@@ -1,24 +1,21 @@
-╭─ broken · main.kt.md:3
-├─ module.yaml (generated)
+╭─ broken · main.kt.md:4
+├─ module.yaml
 │    product: jvm/app
-├─ src/main.kt
-│ ┄ main.kt.md:4
+├─ src/main.kt · main.kt.md:4
 │ 4  fun main() = println(undefined)
 ╰─ main.kt.md
-╭─ throws · main.kt.md:7
-├─ module.yaml (generated)
+╭─ throws · main.kt.md:8
+├─ module.yaml
 │     product: jvm/app
-├─ src/main.kt
-│ ┄ main.kt.md:8
+├─ src/main.kt · main.kt.md:8
 │  8  fun main() {
 │  9      println("before")
 │ 10      error("boom")
 │ 11  }
 ╰─ main.kt.md
-╭─ fine · main.kt.md:14
-├─ module.yaml (generated)
+╭─ fine · main.kt.md:15
+├─ module.yaml
 │     product: jvm/app
-├─ src/main.kt
-│ ┄ main.kt.md:15
+├─ src/main.kt · main.kt.md:15
 │ 15  fun main() = println("still runs")
 ╰─ main.kt.md

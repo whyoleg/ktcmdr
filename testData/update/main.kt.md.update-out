@@ -1,54 +1,60 @@
-╭─ stale · main.kt.md:3
-├─ src/main.kt
-│ ┄ main.kt.md:4
+╭─ stale · main.kt.md:4
+├─ src/main.kt · main.kt.md:4
 │ 4  fun main() = println("fresh")
-├─ output
+├─ output · main.kt.md:8
 │ fresh
-╰─ ✓ updated · main.kt.md:7
-╭─ listed · main.kt.md:13
-├─ src/main.kt
-│ ┄ main.kt.md:14
+╰─ ✓ updated
+╭─ listed · main.kt.md:14
+├─ src/main.kt · main.kt.md:14
 │ 14  fun main() {
 │ 15      println("one")
 │ 16      println()
 │ 17      println("two")
 │ 18  }
-├─ output
+├─ output · main.kt.md:22
 │ one
 │
 │ two
-╰─ ✓ updated · main.kt.md:21
-╭─ same · main.kt.md:35
-├─ src/main.kt
-│ ┄ main.kt.md:36
+╰─ ✓ updated
+╭─ same · main.kt.md:36
+├─ src/main.kt · main.kt.md:36
 │ 36  fun main() = println("same")
-├─ output
+├─ output · main.kt.md:40
 │ same
 ╰─ ✓ up to date
-╭─ broken · main.kt.md:45
-├─ src/main.kt
-│ ┄ main.kt.md:46
+╭─ broken · main.kt.md:46
+├─ src/main.kt · main.kt.md:46
 │ 46  fun main() = println(undefined)
-├─ build failed
+├─ build
 │     ╭─ ERROR: Unresolved reference 'undefined'.
 │     │ → main.kt.md:46:22
 │     │
 │  46 │ fun main() = println(undefined)
 │     │                      ⌃⌃⌃⌃⌃⌃⌃⌃⌃
 │     ╰─
-│
-│ ERROR: Task ':broken:compileJvm' failed: Kotlin compilation failed with 1 errors (see above)
 ╰─ ✗ build failed
-╭─ trace · main.kt.md:55
-├─ src/main.kt
-│ ┄ main.kt.md:56
+╭─ trace · main.kt.md:56
+├─ src/main.kt · main.kt.md:56
 │ 56  fun main() {
 │ 57      Exception("caught").printStackTrace(System.out)
 │ 58  }
-├─ output
+├─ output · main.kt.md:62
 │ java.lang.Exception: caught
 │ 	at MainKt.main(main.kt:2)
 │ 	at MainKt.main(main.kt)
-╰─ ✓ updated · main.kt.md:61
-3 updated, 1 up to date, 1 failed
+╰─ ✓ updated
+╭─ pair · main.kt.md:70
+├─ first/src/main.kt · main.kt.md:74
+│ 74  fun main() = repeat(3) { println("first $it") }
+├─ second/src/main.kt · main.kt.md:82
+│ 82  fun main() = println("second, new")
+├─ output
+│ ┄ first · main.kt.md:86 · ✓
+│ first 0
+│ first 1
+│ first 2
+│ ┄ second · main.kt.md:92 · ✓
+│ second, new
+╰─ ✓ updated
+4 updated, 1 up to date, 1 failed
 [exit 1]

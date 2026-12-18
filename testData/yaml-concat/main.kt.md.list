@@ -1,6 +1,5 @@
-── main.kt.md ──
 SAMPLE     LOCATION       OUTPUT
-release17  main.kt.md:17
-bogus      main.kt.md:29
-conflict   main.kt.md:40
-empty      main.kt.md:50
+release17  main.kt.md:18
+bogus      main.kt.md:30
+conflict   main.kt.md:41
+empty      main.kt.md:51

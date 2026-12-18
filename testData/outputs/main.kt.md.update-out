@@ -1,55 +1,63 @@
-╭─ match · main.kt.md:5
-├─ src/main.kt
-│ ┄ main.kt.md:6
+╭─ match · main.kt.md:6
+├─ src/main.kt · main.kt.md:6
 │ 6  fun main() {
 │ 7      println("Hello")
 │ 8      println("trailing spaces don't count   ")
 │ 9  }
-├─ output
+├─ output · main.kt.md:13
 │ Hello
 │ trailing spaces don't count
 ╰─ ✓ up to date
-╭─ stale · main.kt.md:19
-├─ src/main.kt
-│ ┄ main.kt.md:20
+╭─ stale · main.kt.md:20
+├─ src/main.kt · main.kt.md:20
 │ 20  fun main() = println("big: " + 314)
-├─ output
+├─ output · main.kt.md:24
 │ big: 314
-╰─ ✓ updated · main.kt.md:23
-╭─ broken · main.kt.md:29
-├─ src/main.kt
-│ ┄ main.kt.md:30
+╰─ ✓ updated
+╭─ broken · main.kt.md:30
+├─ src/main.kt · main.kt.md:30
 │ 30  fun main() = println(undefined)
-├─ build failed
+├─ build
 │     ╭─ ERROR: Unresolved reference 'undefined'.
 │     │ → main.kt.md:30:22
 │     │
 │  30 │ fun main() = println(undefined)
 │     │                      ⌃⌃⌃⌃⌃⌃⌃⌃⌃
 │     ╰─
-│
-│ ERROR: Task ':broken:compileJvm' failed: Kotlin compilation failed with 1 errors (see above)
 ╰─ ✗ build failed
-╭─ throws · main.kt.md:39
-├─ src/main.kt
-│ ┄ main.kt.md:40
+╭─ throws · main.kt.md:40
+├─ src/main.kt · main.kt.md:40
 │ 40  fun main() {
 │ 41      println("before")
 │ 42      kotlin.system.exitProcess(3)
 │ 43  }
-├─ output
+├─ output · main.kt.md:47
 │ before
 ╰─ ✗ exit code 3
-╭─ apps · main.kt.md:52
-├─ first/src/main.kt
-│ ┄ main.kt.md:57
+╭─ apps · main.kt.md:53
+├─ first/src/main.kt · main.kt.md:57
 │ 57  fun main() = println("first")
-├─ second/src/main.kt
-│ ┄ main.kt.md:65
+├─ second/src/main.kt · main.kt.md:65
 │ 65  fun main() = println("second")
 ├─ output
-│ [first] first
-│ [second] second
+│ ┄ first · main.kt.md:69 · ✓
+│ first
+│ ┄ second · main.kt.md:73 · ✓
+│ second
 ╰─ ✓ up to date
-1 updated, 2 up to date, 2 failed
+╭─ mixed · main.kt.md:79
+├─ ok/src/main.kt · main.kt.md:83
+│ 83  fun main() = println("fine")
+├─ bad/src/main.kt · main.kt.md:91
+│ 91  fun main() {
+│ 92      println("half")
+│ 93      kotlin.system.exitProcess(2)
+│ 94  }
+├─ output
+│ ┄ ok · main.kt.md:98 · ✓
+│ fine
+│ ┄ bad · main.kt.md:102 · ✗ exit code 2
+│ half
+╰─ ✗ 1 of 2 apps failed
+1 updated, 2 up to date, 3 failed
 [exit 1]

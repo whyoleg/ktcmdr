@@ -1,18 +1,21 @@
-╭─ release17 · main.kt.md:17
+╭─ release17 · main.kt.md:18
+├─ output
 │ built for 17
 ╰─ ✓
-╭─ bogus · main.kt.md:29
+╭─ bogus · main.kt.md:30
+├─ build
 │ main.kt.md:31:3  Unknown property `bogus`
 ╰─ ✗ build failed
-╭─ conflict · main.kt.md:40
+╭─ conflict · main.kt.md:41
+├─ build
 │ Conflicting values for property `type` in context []:
 │   - `jvm/app`, defined at:
 │     ╰─ main.kt.md:6:10
 │   - `jvm/lib`, defined at:
 │     ╰─ main.kt.md:41:10
-│ ERROR: failed to read Kotlin project model, refer to the errors above
 ╰─ ✗ build failed
-╭─ empty · main.kt.md:50
+╭─ empty · main.kt.md:51
+├─ output
 │ still an app
 ╰─ ✓
 2 failed, 2 passed

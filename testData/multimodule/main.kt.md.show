@@ -1,21 +1,17 @@
-╭─ _root · main.kt.md:3
-├─ project.yaml (generated)
+╭─ _root · main.kt.md:4
+├─ project.yaml
 │     modules:
 │       - jvm-app
 │       - shared
-├─ shared/module.yaml
-│ ┄ main.kt.md:4
+├─ shared/module.yaml · main.kt.md:4
 │  4  product: jvm/lib
-├─ jvm-app/module.yaml
-│ ┄ main.kt.md:14
+├─ jvm-app/module.yaml · main.kt.md:14
 │ 14  product: jvm/app
 │ 15
 │ 16  dependencies:
 │ 17    - ../shared
-├─ shared/src/shared.kt
-│ ┄ main.kt.md:8
+├─ shared/src/shared.kt · main.kt.md:8
 │  8  fun greeting(name: String) = "Hello, $name!"
-├─ jvm-app/src/main.kt
-│ ┄ main.kt.md:21
+├─ jvm-app/src/main.kt · main.kt.md:21
 │ 21  fun main() = println(greeting("modules"))
 ╰─ main.kt.md

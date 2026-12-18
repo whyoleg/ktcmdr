@@ -106,10 +106,25 @@ class GoldenTest {
             Regex("""\.kt:\d+\) → .*""").find(out)?.let { failures += "${case.name}: update shows a stack-frame reference: ${it.value}" }
             checkText(case / "main.kt.md.updated", (dir / "main.kt.md").readText(), failures)
             checkText(case / "main.kt.md.update-out", "$out[exit $code]\n", failures)
+            // frames update recorded: their output is now the document's; a failed one shows what the app printed instead
+            val recordedFrames = out.split(Regex("""(?m)^(?=╭─)""")).filter { Regex("""(?m)^╰─ ✓""").containsMatchIn(it) }
+            recordedFrames.flatMap { markersMisplaced(it, (dir / "main.kt.md").readLines()) }.forEach { failures += "${case.name}: update $it" }
             dir.deleteRecursively()
         }
         assertTrue(failures.isEmpty(), failures.joinToString("\n"))
     }
+
+    /**
+     * Every reference to `main.kt.md:N` in a section heading or `┄` marker of [out] whose next line shows document
+     * content (code after its margin, or output) must point at that content in [doc], the document as `update` rewrote it.
+     */
+    private fun markersMisplaced(out: String, doc: List<String>): List<String> =
+        Regex("""(?:│ ┄ |├─ .* · )(?:[\w.-]+ · )?main\.kt\.md:(\d+)(?: · [✓✗].*)?\n│ (?!┄)(.*)\n""").findAll(out).mapNotNull { m ->
+            val line = m.groupValues[1].toInt()
+            val shown = m.groupValues[2].replace(Regex("""^\s*\d+  """), "").trim()
+            val actual = doc.getOrNull(line - 1)?.trim()
+            "marker main.kt.md:$line shows '$shown', but that line is '$actual'".takeIf { actual != shown }
+        }.toList()
 
     private fun checkText(file: Path, actual: String, failures: MutableList<String>) {
         if (!file.name.endsWith(".updated")) {

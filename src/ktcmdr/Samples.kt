@@ -79,8 +79,8 @@ fun moduleYamls(leaf: Leaf): Map<String, GenFile> {
     }
 }
 
-/** The sample's app modules, by their names in the document, sorted. */
-fun appModules(leaf: Leaf): List<String> = moduleYamls(leaf).filterValues { isApp(it.text) }.keys.sorted()
+/** The sample's app modules, by their names in the document, in document order (the order of its file sections). */
+fun appModules(leaf: Leaf): List<String> = moduleYamls(leaf).filterValues { isApp(it.text) }.keys.toList()
 
 /**
  * The sample's project: with one module, a single-module project (`module.yaml`, `src/…`); with several,
@@ -162,5 +162,8 @@ fun isApp(moduleYaml: String): Boolean {
         .any { TYPE_APP.matches(it.substringBefore('#').trim()) }
 }
 
-/** The line of the sample's own first block: its namespace exactly or, for the root sample, its first block. */
-val Leaf.line: Int get() = (blocks.firstOrNull { it.namespace == namespace } ?: blocks.first()).line
+/**
+ * Where the sample is in the document: the first content line of its own first block (its namespace exactly or, for
+ * the root sample, its first block). Locations point at content, not fences; document errors point at fences.
+ */
+val Leaf.line: Int get() = (blocks.firstOrNull { it.namespace == namespace } ?: blocks.first()).line + 1

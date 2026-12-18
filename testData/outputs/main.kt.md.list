@@ -1,7 +1,7 @@
-── main.kt.md ──
 SAMPLE  LOCATION       OUTPUT
-match   main.kt.md:5   main.kt.md:12
-stale   main.kt.md:19  main.kt.md:23
-broken  main.kt.md:29  main.kt.md:33
-throws  main.kt.md:39  main.kt.md:46
-apps    main.kt.md:52  main.kt.md:68, main.kt.md:72
+match   main.kt.md:6   main.kt.md:13
+stale   main.kt.md:20  main.kt.md:24
+broken  main.kt.md:30  main.kt.md:34
+throws  main.kt.md:40  main.kt.md:47
+apps    main.kt.md:53  main.kt.md:69, main.kt.md:73
+mixed   main.kt.md:79  main.kt.md:98, main.kt.md:102

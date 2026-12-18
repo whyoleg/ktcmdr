@@ -1,4 +1,3 @@
-── main.kt.md ──
 SAMPLE        LOCATION       OUTPUT
-circle.small  main.kt.md:17
-circle.big    main.kt.md:30
+circle.small  main.kt.md:18
+circle.big    main.kt.md:31

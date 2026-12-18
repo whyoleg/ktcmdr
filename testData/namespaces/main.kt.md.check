@@ -1,4 +1,4 @@
-╭─ circle.small · main.kt.md:17
+╭─ circle.small · main.kt.md:18
 ├─ src/main.kt
 │ ┄ main.kt.md:6
 │  6  import kotlin.math.PI
@@ -11,7 +11,7 @@
 ├─ output
 │ small: 3.141592653589793
 ╰─ ✓
-╭─ circle.big · main.kt.md:30
+╭─ circle.big · main.kt.md:31
 ├─ src/main.kt
 │ ┄ main.kt.md:6
 │  6  import kotlin.math.PI

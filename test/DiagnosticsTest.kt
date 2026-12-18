@@ -111,6 +111,15 @@ class DiagnosticsTest {
     }
 
     @Test
+    fun summaryLinesGoWhenTheirErrorsAreShown() {
+        assertEquals(kotlinLog.drop(1).dropLast(2), withoutSummary(kotlinLog.drop(1)))
+        val alone = listOf("ERROR: failed to read Kotlin project model, refer to the errors above")
+        assertEquals(alone, withoutSummary(alone), "the only message stays")
+        val resolve = listOf("Downloading…", "ERROR: Could not resolve a:b:1")
+        assertEquals(resolve, withoutSummary(resolve), "not a summary")
+    }
+
+    @Test
     fun unboxedErrorsWithAbsolutePathsMapToDocument() {
         val yaml = GenFile("product: jvm/app\n\nproduct: jvm/lib\n", listOf(Origin(4, 0), null, Origin(8, 0)))
         val loc = Locator("d.kt.md", ".ktcmdr/d.kt.md/a", mapOf("module.yaml" to yaml), listOf("/abs/p", "/private/abs/p"))
@@ -130,9 +139,8 @@ class DiagnosticsTest {
             "    ╰─ d.kt.md:4:10",
             "  - `jvm/lib`, defined at:",
             "    ╰─ d.kt.md:8:10",
-            "ERROR: failed to read Kotlin project model, refer to the errors above",
         )
         assertEquals(expected, buildErrors(log, loc))
-        assertEquals(expected, mappedLog(log, loc).filterNot { it.isBlank() })
+        assertEquals(expected, withoutSummary(mappedLog(log, loc)).filterNot { it.isBlank() })
     }
 }

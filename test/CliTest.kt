@@ -52,11 +52,11 @@ class CliTest {
     fun listsSamplesAcrossDocuments() {
         write("a.kt.md", "```kotlin namespace=x.one\nfun main() {}\n```\n\n```text output\n```\n")
         write("docs/b.kt.md", "```yaml module=lib\nproduct: jvm/lib\n```\n\n```kotlin module=lib\nval v = 1\n```\n")
-        val a = "── a.kt.md ──\nSAMPLE  LOCATION   OUTPUT\nx.one   a.kt.md:1  a.kt.md:5\n"
-        val b = "── docs/b.kt.md ──\nSAMPLE  LOCATION        OUTPUT\n_root   docs/b.kt.md:1\n"
+        val a = "── a.kt.md ──\nSAMPLE  LOCATION   OUTPUT\nx.one   a.kt.md:2  a.kt.md:6\n"
+        val b = "── docs/b.kt.md ──\nSAMPLE  LOCATION        OUTPUT\n_root   docs/b.kt.md:2\n"
         assertEquals(Triple(0, "$a\n$b", ""), run("list"))
-        assertEquals(Triple(0, a, ""), run("list", "x"))
-        assertEquals(Triple(0, b, ""), run("list", "docs"))
+        assertEquals(Triple(0, a.substringAfter("──\n"), ""), run("list", "x"), "one document: no rule")
+        assertEquals(Triple(0, b.substringAfter("──\n"), ""), run("list", "docs"))
     }
 
     @Test
@@ -66,7 +66,7 @@ class CliTest {
             "```kotlin module=first\nval shared = 1\n```\n\n```yaml namespace=s module=first\nproduct: jvm/app\n```\n\n```yaml namespace=s module=second\nproduct: jvm/app\n```\n\n" +
                 "```kotlin namespace=s module=first\nfun main() {}\n```\n\n```kotlin namespace=s module=second\nfun main() {}\n```\n\n```text output module=first\n```\n\n```text output=s module=second\n```\n",
         )
-        assertEquals(Triple(0, "── c.kt.md ──\nSAMPLE  LOCATION   OUTPUT\ns       c.kt.md:5  c.kt.md:21, c.kt.md:24\n", ""), run("list"))
+        assertEquals(Triple(0, "SAMPLE  LOCATION   OUTPUT\ns       c.kt.md:6  c.kt.md:22, c.kt.md:25\n", ""), run("list"))
     }
 
     @Test
@@ -126,9 +126,21 @@ class CliTest {
     private fun frames(out: String) = Regex("""(?m)^╭─ (\S+) · """).findAll(out).map { it.groupValues[1] }.toList()
 
     @Test
+    fun summaryStandsApartWhenSeveralDocuments() {
+        write("a.kt.md", "```kotlin namespace=x\nfun main() {}\n```\n")
+        write("b.kt.md", "```kotlin namespace=y\nfun main() {}\n```\n")
+        val (code, out) = run("check", "-q")
+        assertEquals(0, code, out)
+        assertTrue(out.endsWith("╰─ ✓\n\n2 passed\n"), out)
+        assertTrue(run("check", "-q", "a.kt.md").second.endsWith("╰─ ✓\n1 passed\n"), "one document: no blank line")
+    }
+
+    @Test
     fun showSelectsLikeRun() {
         twoDocs()
         assertEquals(listOf("x.one", "x.two", "y"), frames(run("show").second))
+        assertTrue(run("show").second.let { it.startsWith("── a.kt.md ──\n╭─ x.one") && "╰─ a.kt.md\n\n── sub/b.kt.md ──\n╭─ y" in it })
+        assertFalse("──" in run("show", "x").second.replace(Regex("""[╭├╰]─"""), ""), "one document: no rule")
         assertEquals(listOf("x.one", "x.two"), frames(run("show", "x").second))
         assertEquals(listOf("x.one", "x.two"), frames(run("show", "a.kt.md", "x").second))
         assertEquals(listOf("y"), frames(run("show", "sub").second))
@@ -143,7 +155,7 @@ class CliTest {
         twoDocs()
         val many = run("export", "x", "out")
         assertEquals(2, many.first)
-        assertTrue(many.third.startsWith("error: 2 samples match, export writes one: x.one (a.kt.md:1), x.two (a.kt.md:5)\n"), many.third)
+        assertTrue(many.third.startsWith("error: 2 samples match, export writes one: x.one (a.kt.md:2), x.two (a.kt.md:6)\n"), many.third)
         assertEquals(2, run("export", "out").first, "everything")
         assertFalse((dir / "out").exists())
         assertTrue(run("export").let { it.first == 2 && it.third.startsWith("error: export needs a target directory") })

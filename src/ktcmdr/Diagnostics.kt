@@ -44,9 +44,20 @@ fun buildErrors(log: List<String>, locator: Locator): List<String> {
     }
     val errorLines = log.filter { it.startsWith("ERROR:") }
     // the toolchain's own errors, unboxed, above a summary that points at them
-    if (errorLines.any { "refer to the errors above" in it }) return mappedLog(log, locator).filterNot { it.isBlank() }
+    if (errorLines.any { "refer to the errors above" in it }) return withoutSummary(mappedLog(log, locator)).filterNot { it.isBlank() }
     if (errorLines.isNotEmpty()) return errorLines
     return log.filterNot { it.isBlank() || isWrapperWarning(it) }
+}
+
+private val SUMMARY = Regex("""^ERROR: (Task '[^']+' failed: .*\(see above\)|failed to read Kotlin project model, refer to the errors above)$""")
+
+/**
+ * [log] without the toolchain's closing summary lines ("… (see above)", "refer to the errors above") and the blank
+ * lines before them, when anything else is left: once the errors are shown, they add nothing.
+ */
+fun withoutSummary(log: List<String>): List<String> {
+    val rest = log.filterNot { SUMMARY.matches(it) }.dropLastWhile { it.isBlank() }
+    return if (rest.any { it.isNotBlank() }) rest else log
 }
 
 private val EXCERPT = Regex("""^( *)(\d+)( │.*)$""")

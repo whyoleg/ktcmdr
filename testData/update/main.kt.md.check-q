@@ -1,25 +1,42 @@
-╭─ stale · main.kt.md:3
+╭─ stale · main.kt.md:4
+├─ output · main.kt.md:8
 │ - stale
 │ + fresh
-╰─ ✗ output differs · main.kt.md:7
-╭─ listed · main.kt.md:13
+╰─ ✗ output differs
+╭─ listed · main.kt.md:14
+├─ output · main.kt.md:22
 │ + one
 │ +
 │ + two
-╰─ ✗ output differs · main.kt.md:21
-╭─ plain · main.kt.md:26
+╰─ ✗ output differs
+╭─ plain · main.kt.md:27
+├─ output
 │ not run
 ╰─ ✓
-╭─ same · main.kt.md:32
+╭─ same · main.kt.md:33
+├─ output · main.kt.md:37
 │ same
 ╰─ ✓
-╭─ broken · main.kt.md:42
+╭─ broken · main.kt.md:43
+├─ build
 │ main.kt.md:43:22  Unresolved reference 'undefined'.
 ╰─ ✗ build failed
-╭─ trace · main.kt.md:52
+╭─ trace · main.kt.md:53
+├─ output · main.kt.md:59
 │ + java.lang.Exception: caught
 │ + 	at MainKt.main(main.kt:2) → main.kt.md:54
 │ + 	at MainKt.main(main.kt)
-╰─ ✗ output differs · main.kt.md:58
-4 failed, 2 passed
+╰─ ✗ output differs
+╭─ pair · main.kt.md:64
+├─ output
+│ ┄ first · main.kt.md:80 · ✗ output differs
+│ - old
+│ + first 0
+│ + first 1
+│ + first 2
+│ ┄ second · main.kt.md:84 · ✗ output differs
+│ - second, old
+│ + second, new
+╰─ ✗ 2 of 2 apps failed
+5 failed, 2 passed
 [exit 1]

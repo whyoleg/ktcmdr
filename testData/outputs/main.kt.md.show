@@ -1,52 +1,61 @@
-╭─ match · main.kt.md:5
-├─ module.yaml (generated)
+╭─ match · main.kt.md:6
+├─ module.yaml
 │    product: jvm/app
-├─ src/main.kt
-│ ┄ main.kt.md:6
+├─ src/main.kt · main.kt.md:6
 │ 6  fun main() {
 │ 7      println("Hello")
 │ 8      println("trailing spaces don't count   ")
 │ 9  }
 ╰─ main.kt.md
-╭─ stale · main.kt.md:19
-├─ module.yaml (generated)
+╭─ stale · main.kt.md:20
+├─ module.yaml
 │     product: jvm/app
-├─ src/main.kt
-│ ┄ main.kt.md:20
+├─ src/main.kt · main.kt.md:20
 │ 20  fun main() = println("big: " + 314)
 ╰─ main.kt.md
-╭─ broken · main.kt.md:29
-├─ module.yaml (generated)
+╭─ broken · main.kt.md:30
+├─ module.yaml
 │     product: jvm/app
-├─ src/main.kt
-│ ┄ main.kt.md:30
+├─ src/main.kt · main.kt.md:30
 │ 30  fun main() = println(undefined)
 ╰─ main.kt.md
-╭─ throws · main.kt.md:39
-├─ module.yaml (generated)
+╭─ throws · main.kt.md:40
+├─ module.yaml
 │     product: jvm/app
-├─ src/main.kt
-│ ┄ main.kt.md:40
+├─ src/main.kt · main.kt.md:40
 │ 40  fun main() {
 │ 41      println("before")
 │ 42      kotlin.system.exitProcess(3)
 │ 43  }
 ╰─ main.kt.md
-╭─ apps · main.kt.md:52
-├─ project.yaml (generated)
+╭─ apps · main.kt.md:53
+├─ project.yaml
 │     modules:
 │       - first
 │       - second
-├─ first/module.yaml
-│ ┄ main.kt.md:53
+├─ first/module.yaml · main.kt.md:53
 │ 53  product: jvm/app
-├─ second/module.yaml
-│ ┄ main.kt.md:61
+├─ second/module.yaml · main.kt.md:61
 │ 61  product: jvm/app
-├─ first/src/main.kt
-│ ┄ main.kt.md:57
+├─ first/src/main.kt · main.kt.md:57
 │ 57  fun main() = println("first")
-├─ second/src/main.kt
-│ ┄ main.kt.md:65
+├─ second/src/main.kt · main.kt.md:65
 │ 65  fun main() = println("second")
+╰─ main.kt.md
+╭─ mixed · main.kt.md:79
+├─ project.yaml
+│     modules:
+│       - bad
+│       - ok
+├─ ok/module.yaml · main.kt.md:79
+│ 79  product: jvm/app
+├─ bad/module.yaml · main.kt.md:87
+│ 87  product: jvm/app
+├─ ok/src/main.kt · main.kt.md:83
+│ 83  fun main() = println("fine")
+├─ bad/src/main.kt · main.kt.md:91
+│ 91  fun main() {
+│ 92      println("half")
+│ 93      kotlin.system.exitProcess(2)
+│ 94  }
 ╰─ main.kt.md

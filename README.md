@@ -17,17 +17,17 @@ You need the Kotlin toolchain's `kotlin` command on your `PATH`. Then, from the 
 ./ktcmdr check -q       # run them all and compare with the recorded outputs
 ```
 
-`run` shows the sample's code, every line pointing back to the page it came from, and what it printed:
+`run` shows the sample's code and what it printed, each pointing back to where it is on the page:
 
 ```text
-╭─ boiling · samples/intro.kt.md:27
+╭─ boiling · samples/intro.kt.md:28
 ├─ src/main.kt
 │ ┄ samples/intro.kt.md:19
 │ 19  fun fahrenheit(celsius: Double) = celsius * 9 / 5 + 32
 │
 │ ┄ samples/intro.kt.md:28
 │ 28  fun main() = println("Water boils at ${fahrenheit(100.0)} °F")
-├─ output
+├─ output · samples/intro.kt.md:32
 │ Water boils at 212.0 °F
 ╰─ ✓ 1.5s
 1 passed · 1.5s
@@ -108,7 +108,7 @@ Fenced code blocks, configured by words after the language:
   (one path or name per line, `*` wildcards, like a small `.gitignore`) keeps files and directories out of the search; this
   repository's keeps out `testData/`, the tool's own test cases. Paths named on the command line are always used.
 - A sample selector matches the sample and every sample under it: `table` runs `table.cold` and `table.warm`.
-- `run`, `check` and `update` take `-q` for a compact view without code, and `--jobs=N` for how many samples run at
+- `run`, `check` and `update` take `-q` for a compact view (the same frames without the code, one line per build error), and `--jobs=N` for how many samples run at
   once (default: CPU cores / 2).
 
 ## Working on ktcmdr
