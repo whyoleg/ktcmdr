@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 400" width="1280" height="400">
+  <title>ktcmdr: executable Kotlin samples in Markdown</title>
+  <defs>
+    <linearGradient id="kotlin" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#E44857"/>
+      <stop offset="0.47" stop-color="#C711E1"/>
+      <stop offset="1" stop-color="#7F52FF"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7F52FF" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#E44857" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="400" fill="#16131D"/>
+  <rect width="1280" height="400" fill="url(#glow)"/>
+  <rect y="392" width="1280" height="8" fill="url(#kotlin)"/>
+
+  <!-- mark -->
+  <g transform="translate(72,120)">
+    <rect x="6" y="6" width="204" height="124" rx="18" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+    <g fill="url(#kotlin)">
+      <rect x="34" y="32" width="20" height="72"/>
+      <polygon points="58,68 90,32 118,32 86,68 118,104 90,104"/>
+    </g>
+    <g fill="#FFFFFF">
+      <rect x="154" y="32" width="20" height="38"/>
+      <polygon points="138,66 190,66 164,104"/>
+    </g>
+  </g>
+
+  <!-- name and tagline -->
+  <g font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" fill="#FFFFFF">
+    <text x="330" y="192" font-size="84" font-weight="700" letter-spacing="-2">ktcmdr</text>
+    <text x="332" y="240" font-size="22" fill="#B9B4C7">executable Kotlin samples in Markdown</text>
+  </g>
+
+  <!-- a frame, as the tool prints it -->
+  <g font-family="ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace" font-size="19" fill="#D9D5E3">
+    <rect x="880" y="112" width="352" height="148" rx="12" fill="#0E0C13" stroke="#2C2738"/>
+    <text x="902" y="152"><tspan fill="#7F8296">╭─</tspan> boiling · <tspan fill="#8FB4FF">intro.kt.md:27</tspan></text>
+    <text x="902" y="192"><tspan fill="#7F8296">│</tspan> Water boils at 212.0 °F</text>
+    <text x="902" y="232"><tspan fill="#7F8296">╰─</tspan> <tspan fill="#5FD38D">✓</tspan> <tspan fill="#7F8296">4.1s</tspan></text>
+  </g>
+</svg>

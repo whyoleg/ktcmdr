@@ -1,0 +1,8 @@
+── main.kt.md ──
+SAMPLE  LOCATION       OUTPUT
+stale   main.kt.md:3   main.kt.md:7
+listed  main.kt.md:13  main.kt.md:21
+plain   main.kt.md:26
+same    main.kt.md:32  main.kt.md:36
+broken  main.kt.md:42  main.kt.md:46
+trace   main.kt.md:52  main.kt.md:58

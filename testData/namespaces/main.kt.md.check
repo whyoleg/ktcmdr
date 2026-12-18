@@ -1,0 +1,30 @@
+╭─ circle.small · main.kt.md:17
+├─ src/main.kt
+│ ┄ main.kt.md:6
+│  6  import kotlin.math.PI
+│
+│ ┄ main.kt.md:12
+│ 12  fun area(radius: Double) = PI * radius * radius
+│
+│ ┄ main.kt.md:18
+│ 18  fun main() = println("small: " + area(1.0))
+├─ output
+│ small: 3.141592653589793
+╰─ ✓
+╭─ circle.big · main.kt.md:30
+├─ src/main.kt
+│ ┄ main.kt.md:6
+│  6  import kotlin.math.PI
+│ ┄ main.kt.md:31
+│ 31  import kotlin.math.roundToInt
+│
+│ ┄ main.kt.md:12
+│ 12  fun area(radius: Double) = PI * radius * radius
+│
+│ ┄ main.kt.md:33
+│ 33  fun main() = println("big: " + area(10.0).roundToInt())
+├─ output
+│ big: 314
+╰─ ✓
+2 passed
+[exit 0]

@@ -1,0 +1,61 @@
+╭─ stale · main.kt.md:3
+├─ src/main.kt
+│ ┄ main.kt.md:4
+│ 4  fun main() = println("fresh")
+├─ output
+│ fresh
+╰─ ✓
+╭─ listed · main.kt.md:13
+├─ src/main.kt
+│ ┄ main.kt.md:14
+│ 14  fun main() {
+│ 15      println("one")
+│ 16      println()
+│ 17      println("two")
+│ 18  }
+├─ output
+│ one
+│
+│ two
+╰─ ✓
+╭─ plain · main.kt.md:26
+├─ src/main.kt
+│ ┄ main.kt.md:27
+│ 27  fun main() = println("not run")
+├─ output
+│ not run
+╰─ ✓
+╭─ same · main.kt.md:32
+├─ src/main.kt
+│ ┄ main.kt.md:33
+│ 33  fun main() = println("same")
+├─ output
+│ same
+╰─ ✓
+╭─ broken · main.kt.md:42
+├─ src/main.kt
+│ ┄ main.kt.md:43
+│ 43  fun main() = println(undefined)
+├─ build failed
+│     ╭─ ERROR: Unresolved reference 'undefined'.
+│     │ → main.kt.md:43:22
+│     │
+│  43 │ fun main() = println(undefined)
+│     │                      ⌃⌃⌃⌃⌃⌃⌃⌃⌃
+│     ╰─
+│
+│ ERROR: Task ':broken:compileJvm' failed: Kotlin compilation failed with 1 errors (see above)
+╰─ ✗ build failed
+╭─ trace · main.kt.md:52
+├─ src/main.kt
+│ ┄ main.kt.md:53
+│ 53  fun main() {
+│ 54      Exception("caught").printStackTrace(System.out)
+│ 55  }
+├─ output
+│ java.lang.Exception: caught
+│ 	at MainKt.main(main.kt:2) → main.kt.md:54
+│ 	at MainKt.main(main.kt)
+╰─ ✓
+1 failed, 5 passed
+[exit 1]

@@ -1,0 +1,15 @@
+syntax: glob
+
+**/.idea/*
+!/.idea/vcs.xml
+!/.idea/copyright
+!/.idea/codeStyles
+*.iml
+
+.kotlin
+build/
+.DS_Store
+docs/superpowers
+
+# the projects ktcmdr generates next to each document
+.ktcmdr/

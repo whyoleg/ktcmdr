@@ -1,0 +1,25 @@
+╭─ stale · main.kt.md:3
+│ - stale
+│ + fresh
+╰─ ✗ output differs · main.kt.md:7
+╭─ listed · main.kt.md:13
+│ + one
+│ +
+│ + two
+╰─ ✗ output differs · main.kt.md:21
+╭─ plain · main.kt.md:26
+│ not run
+╰─ ✓
+╭─ same · main.kt.md:32
+│ same
+╰─ ✓
+╭─ broken · main.kt.md:42
+│ main.kt.md:43:22  Unresolved reference 'undefined'.
+╰─ ✗ build failed
+╭─ trace · main.kt.md:52
+│ + java.lang.Exception: caught
+│ + 	at MainKt.main(main.kt:2) → main.kt.md:54
+│ + 	at MainKt.main(main.kt)
+╰─ ✗ output differs · main.kt.md:58
+4 failed, 2 passed
+[exit 1]

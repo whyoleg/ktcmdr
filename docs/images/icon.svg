@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <title>ktcmdr</title>
+  <defs>
+    <linearGradient id="kotlin" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#E44857"/>
+      <stop offset="0.47" stop-color="#C711E1"/>
+      <stop offset="1" stop-color="#7F52FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#16131D"/>
+  <!-- Markdown mark frame -->
+  <rect x="26" y="66" width="204" height="124" rx="18" fill="none" stroke="#FFFFFF" stroke-width="12"/>
+  <!-- K: a bar and Kotlin-style diagonal arms -->
+  <g fill="url(#kotlin)">
+    <rect x="54" y="92" width="20" height="72"/>
+    <polygon points="78,128 110,92 138,92 106,128 138,164 110,164"/>
+  </g>
+  <!-- Markdown arrow, as the output going into the page -->
+  <g fill="#FFFFFF">
+    <rect x="174" y="92" width="20" height="38"/>
+    <polygon points="158,126 210,126 184,164"/>
+  </g>
+</svg>

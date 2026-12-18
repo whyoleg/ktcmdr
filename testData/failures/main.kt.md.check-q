@@ -1,0 +1,14 @@
+╭─ broken · main.kt.md:3
+│ main.kt.md:4:22  Unresolved reference 'undefined'.
+╰─ ✗ build failed
+╭─ throws · main.kt.md:7
+│ before
+│ Exception in thread "main" java.lang.IllegalStateException: boom
+│ 	at MainKt.main(main.kt:3) → main.kt.md:10
+│ 	at MainKt.main(main.kt)
+╰─ ✗ exit code 1
+╭─ fine · main.kt.md:14
+│ still runs
+╰─ ✓
+2 failed, 1 passed
+[exit 1]

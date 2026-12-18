@@ -1,0 +1,4 @@
+#!/bin/sh
+# Executable Kotlin samples in Markdown: ktcmdr <list|run|check|update|show|export> … (ktcmdr help)
+here="$(cd "$(dirname "$0")" && pwd)"
+exec kotlin --log-level=off run --project-dir="$here" -- "$@"

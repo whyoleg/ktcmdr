@@ -1,0 +1,20 @@
+╭─ match · main.kt.md:5
+│ Hello
+│ trailing spaces don't count
+╰─ ✓
+╭─ stale · main.kt.md:19
+│ - big: 315
+│ + big: 314
+╰─ ✗ output differs · main.kt.md:23
+╭─ broken · main.kt.md:29
+│ main.kt.md:30:22  Unresolved reference 'undefined'.
+╰─ ✗ build failed
+╭─ throws · main.kt.md:39
+│ before
+╰─ ✗ exit code 3
+╭─ apps · main.kt.md:52
+│ [first] first
+│ [second] second
+╰─ ✓
+3 failed, 2 passed
+[exit 1]

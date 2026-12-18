@@ -1,0 +1,36 @@
+╭─ broken · main.kt.md:3
+├─ src/main.kt
+│ ┄ main.kt.md:4
+│ 4  fun main() = println(undefined)
+├─ build failed
+│     ╭─ ERROR: Unresolved reference 'undefined'.
+│     │ → main.kt.md:4:22
+│     │
+│   4 │ fun main() = println(undefined)
+│     │                      ⌃⌃⌃⌃⌃⌃⌃⌃⌃
+│     ╰─
+│
+│ ERROR: Task ':broken:compileJvm' failed: Kotlin compilation failed with 1 errors (see above)
+╰─ ✗ build failed
+╭─ throws · main.kt.md:7
+├─ src/main.kt
+│ ┄ main.kt.md:8
+│  8  fun main() {
+│  9      println("before")
+│ 10      error("boom")
+│ 11  }
+├─ output
+│ before
+│ Exception in thread "main" java.lang.IllegalStateException: boom
+│ 	at MainKt.main(main.kt:3) → main.kt.md:10
+│ 	at MainKt.main(main.kt)
+╰─ ✗ exit code 1
+╭─ fine · main.kt.md:14
+├─ src/main.kt
+│ ┄ main.kt.md:15
+│ 15  fun main() = println("still runs")
+├─ output
+│ still runs
+╰─ ✓
+2 failed, 1 passed
+[exit 1]

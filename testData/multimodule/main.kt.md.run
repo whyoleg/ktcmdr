@@ -1,0 +1,12 @@
+╭─ _root · main.kt.md:3
+├─ shared/src/shared.kt
+│ ┄ main.kt.md:8
+│  8  fun greeting(name: String) = "Hello, $name!"
+├─ jvm-app/src/main.kt
+│ ┄ main.kt.md:21
+│ 21  fun main() = println(greeting("modules"))
+├─ output
+│ Hello, modules!
+╰─ ✓
+1 passed
+[exit 0]

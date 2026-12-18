@@ -1,0 +1,22 @@
+name: check
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      # The repository's `kotlin` wrapper script downloads the pinned toolchain on first use. Putting the repository
+      # root on PATH makes every `kotlin` call use it, including the ones ktcmdr makes for each sample.
+      - name: Use the pinned Kotlin toolchain
+        run: echo "$GITHUB_WORKSPACE" >> "$GITHUB_PATH"
+
+      - name: Test ktcmdr
+        run: ./kotlin test
+
+      - name: Check the samples
+        run: ./ktcmdr check

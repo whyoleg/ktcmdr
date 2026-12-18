@@ -1,0 +1,30 @@
+╭─ _root · main.kt.md:3
+├─ project.yaml (generated)
+│     modules:
+│       - jvm-app
+│       - lib
+├─ lib/module.yaml
+│ ┄ main.kt.md:4
+│  4  product:
+│  5    type: lib
+│  6    platforms: [jvm, macosArm64]
+├─ jvm-app/module.yaml
+│ ┄ main.kt.md:24
+│ 24  product: jvm/app
+│ 25  dependencies:
+│ 26    - ../lib
+├─ lib/src/lib.kt
+│ ┄ main.kt.md:10
+│ 10  expect fun platform(): String
+│ 11
+│ 12  fun describe() = "running on " + platform()
+├─ lib/src@jvm/lib.jvm.kt
+│ ┄ main.kt.md:16
+│ 16  actual fun platform() = "JVM"
+├─ lib/src@macosArm64/lib.macosArm64.kt
+│ ┄ main.kt.md:20
+│ 20  actual fun platform() = "macOS"
+├─ jvm-app/src/main.kt
+│ ┄ main.kt.md:30
+│ 30  fun main() = println(describe())
+╰─ main.kt.md

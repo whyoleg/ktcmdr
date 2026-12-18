@@ -1,0 +1,2 @@
+# ktcmdr's own test cases (`kotlin test` checks them; the error-* ones are broken on purpose).
+testData/

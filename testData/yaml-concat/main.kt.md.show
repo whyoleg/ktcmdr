@@ -1,0 +1,44 @@
+╭─ release17 · main.kt.md:17
+├─ module.yaml
+│ ┄ main.kt.md:6
+│  6  product: jvm/app
+│
+│ ┄ main.kt.md:18
+│ 18  settings:
+│ 19    jvm:
+│ 20      release: 17
+├─ src/main.kt
+│ ┄ main.kt.md:24
+│ 24  fun main() = println("built for 17")
+╰─ main.kt.md
+╭─ bogus · main.kt.md:29
+├─ module.yaml
+│ ┄ main.kt.md:6
+│  6  product: jvm/app
+│
+│ ┄ main.kt.md:30
+│ 30  settings:
+│ 31    bogus: 1
+├─ src/main.kt
+│ ┄ main.kt.md:35
+│ 35  fun main() = println("never runs")
+╰─ main.kt.md
+╭─ conflict · main.kt.md:40
+├─ module.yaml
+│ ┄ main.kt.md:6
+│  6  product: jvm/app
+│
+│ ┄ main.kt.md:41
+│ 41  product: jvm/lib
+├─ src/main.kt
+│ ┄ main.kt.md:45
+│ 45  fun main() = println("never runs")
+╰─ main.kt.md
+╭─ empty · main.kt.md:50
+├─ module.yaml
+│ ┄ main.kt.md:6
+│  6  product: jvm/app
+├─ src/main.kt
+│ ┄ main.kt.md:54
+│ 54  fun main() = println("still an app")
+╰─ main.kt.md

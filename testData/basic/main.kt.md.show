@@ -1,0 +1,13 @@
+╭─ _root · main.kt.md:7
+├─ module.yaml (generated)
+│     product: jvm/app
+├─ src/main.kt
+│ ┄ main.kt.md:8
+│  8  val kotlin = "Kotlin"
+│
+│ ┄ main.kt.md:14
+│ 14  fun main() {
+│ 15      println("Hello, World!")
+│ 16      println("Hello, $kotlin!")
+│ 17  }
+╰─ main.kt.md
